@@ -2,7 +2,7 @@ import json
 def lines(f):return open(f).read().strip().splitlines()
 def write(f,obj):json.dump(obj,open(f+'.json','w'),ensure_ascii=False,indent=1)
 traits=[l.split('|') for l in lines('traits')]
-write('src/traits',traits)
+write('client/src/traits',traits)
 people=[]
 research=open('CHARACTER_RESEARCH.md','w')
 credits=open('IMAGE_CREDITS.md','w')
@@ -19,7 +19,7 @@ for i,(l,en) in enumerate(zip(lines('people'),lines('names'))):
  print(f'## {ru} / {en} · B{b} · '+('рейтинг' if rated else 'фрагменты')+f'\n\n{p} {f}\n',file=research)
  print(f'- {i}.webp · B{b} · alt: {ru} / {en}',file=credits)
  people.append(dict(id=i,name=[ru,en],book=int(b),intro=[p,e],canon=[f,g],confidence=c,v=v))
-write('src/cast',people)
+write('client/src/cast',people)
 write('CHARACTER_PROFILES',[dict(**o,dimensions=[dict(axis=t[0],value=x,weight=round(1+abs(x-50)/100,2) if x else 0,confidence=round(o['confidence']*(.65+abs(x-50)/120),2) if x else 0,source='SOURCES.md B'+str(o['book']),reason='Литературная интерпретация. '+o['intro'][0]+' Полюс гипотезы: '+(t[4] if x>50 else t[2] if x<50 else 'зависит от контекста') if x else 'Недостаточно данных',caveat=o['canon'][0]+' Ситуация может отражать роль, а не устойчивую черту.') for x,t in zip(o['v'],traits)]) for o in people])
 qs=[]
 for i,l in enumerate(lines('questions')):
@@ -27,4 +27,4 @@ for i,l in enumerate(lines('questions')):
  qs.append(dict(id=i,axes=list(map(int,a.split())),q=[r,e],options=[opts[j:j+2] for j in range(0,len(opts),2)]))
 assert len(qs)==100
 write('QUESTION_BANK',qs)
-write('src/rules',[[list(map(int,k.split())),[r,e]] for k,r,e in [l.split('|') for l in lines('rules')]])
+write('client/src/rules',[[list(map(int,k.split())),[r,e]] for k,r,e in [l.split('|') for l in lines('rules')]])

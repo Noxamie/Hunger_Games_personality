@@ -7,9 +7,10 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run --root .",
     "build": "tsc --noEmit && vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "publish-build": "npm run build && node mirror.mjs"
   },
   "repository": {
     "type": "git",
