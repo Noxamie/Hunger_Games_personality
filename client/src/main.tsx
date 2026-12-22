@@ -173,7 +173,16 @@ function App() {
       )
     )
       return;
-    update({ n, pos: 0, a: {}, seed: Math.floor(Math.random() * 10000) }, true);
+    update(
+      {
+        n,
+        version: "1.1",
+        pos: 0,
+        a: {},
+        seed: Math.floor(Math.random() * 10000),
+      },
+      true,
+    );
   };
   const modesView = () =>
     document

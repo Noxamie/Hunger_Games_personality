@@ -1,6 +1,10 @@
 [
  {
   "id": 0,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    1,
    -3
@@ -22,6 +26,10 @@
  },
  {
   "id": 1,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    4,
    -31
@@ -32,38 +40,46 @@
   ],
   "options": [
    [
-    "Попробовать незнакомое ремесло",
-    "Trying an unfamiliar craft"
+    "Испытать несколько необычных техник",
+    "Try several unusual techniques"
    ],
    [
-    "Обустроить надёжное рабочее место",
-    "Setting up a reliable workspace"
+    "Сначала устроить безопасное место для работы",
+    "Set up a safe workspace first"
    ]
   ]
  },
  {
   "id": 2,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    5,
    -22
   ],
   "q": [
-   "За ужином разговор неожиданно стих. Что ближе?",
-   "Dinner conversation suddenly stops. What feels natural?"
+   "За ужином разговор неожиданно стих. Что сделаешь в первую очередь?",
+   "Conversation suddenly stops at dinner. What do you do first?"
   ],
   "options": [
    [
-    "Посмотреть, кто с кем переглянулся",
+    "Посмотрю, кто с кем переглянулся",
     "Watch who exchanges glances"
    ],
    [
-    "Рассказать, как неловко мне стало",
-    "Say how awkward I feel"
+    "Скажу, что мне стало неловко",
+    "Say I feel awkward"
    ]
   ]
  },
  {
   "id": 3,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    7,
    -6
@@ -78,13 +94,17 @@
     "Slow growth with years of potential"
    ],
    [
-    "Смелый запуск с неизвестным исходом",
-    "A bold launch with uncertain odds"
+    "Быстрый запуск с шансом на прорыв и риском потерять вложения",
+    "A quick launch with a shot at a breakthrough and a risk of losing my investment"
    ]
   ]
  },
  {
   "id": 4,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    10,
    -26
@@ -106,6 +126,10 @@
  },
  {
   "id": 5,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    2,
    9
@@ -118,30 +142,42 @@
  },
  {
   "id": 6,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    -8,
    -13
   ],
   "q": [
-   "Мне хватило бы интересного дела без перспективы повышения.",
-   "Interesting work would be enough without a promotion."
+   "Если работа по-прежнему увлекает, мне необязательно добиваться повышения.",
+   "As long as the work stays interesting, I don’t feel a need to pursue promotion."
   ],
   "options": []
  },
  {
   "id": 7,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
    23,
    28
   ],
   "q": [
-   "Даже в кругу друзей я успеваю подобрать слова, прежде чем показать обиду.",
-   "Even with friends I choose words before showing hurt."
+   "Даже когда друзья меня задели, я сначала подбираю слова, чтобы объяснить, что чувствую.",
+   "Even when friends hurt me, I take time to find words for what I feel."
   ],
   "options": []
  },
  {
   "id": 8,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    30,
    3
@@ -154,6 +190,10 @@
  },
  {
   "id": 9,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    27,
    -10
@@ -166,6 +206,10 @@
  },
  {
   "id": 10,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    16,
    -21
@@ -178,6 +222,10 @@
  },
  {
   "id": 11,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    17,
    -4
@@ -199,30 +247,42 @@
  },
  {
   "id": 12,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    -5,
    -1
   ],
   "q": [
-   "Уходя из кино, я помню общее ощущение лучше, чем детали сюжета.",
-   "Leaving a film I remember the mood better than plot details."
+   "После фильма мне проще передать общее впечатление, чем перечислить детали, которые его создали.",
+   "After a film I find it easier to describe the overall mood than to name the details behind it."
   ],
   "options": []
  },
  {
   "id": 13,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    13,
    8
   ],
   "q": [
-   "Похвала мастера усиливает моё желание перейти в высшую лигу.",
-   "Praise from an expert makes me want to move up a league."
+   "Когда человек, чьё мнение я ценю, отмечает мой успех, мне хочется взяться за задачу сложнее.",
+   "When someone I respect notices my progress, I want to take on a harder challenge."
   ],
   "options": []
  },
  {
   "id": 14,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -2,
    6
@@ -235,6 +295,10 @@
  },
  {
   "id": 15,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    28,
    -24
@@ -247,18 +311,26 @@
  },
  {
   "id": 16,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    11,
    7
   ],
   "q": [
-   "Я могу годами развивать небольшое сообщество, даже если никто не назначал меня главным.",
-   "I can spend years growing a community without being appointed."
+   "Мне нравится годами развивать небольшое сообщество и брать на себя организацию встреч без официальной должности.",
+   "I enjoy building a small community over the years and organizing meetings without an official role."
   ],
   "options": []
  },
  {
   "id": 17,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -31,
    30
@@ -271,6 +343,10 @@
  },
  {
   "id": 18,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    14,
    5
@@ -283,6 +359,11 @@
  },
  {
   "id": 19,
+  "weights": [
+   0.66,
+   0.66,
+   0.66
+  ],
   "axes": [
    1,
    4,
@@ -309,6 +390,10 @@
  },
  {
   "id": 20,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    24,
    -9
@@ -319,113 +404,137 @@
   ],
   "options": [
    [
-    "Оставлю наши договорённости в силе",
-    "Keep our agreements"
+    "Доверюсь объяснению и оставлю договорённости в силе",
+    "Trust the explanation and keep our agreement"
    ],
    [
-    "Уточню границы совместных решений",
-    "Redefine what we decide together"
+    "Договорюсь, какие решения мы впредь будем принимать только вместе",
+    "Agree on which decisions will require us both from now on"
    ]
   ]
  },
  {
   "id": 21,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    25,
    -15
   ],
   "q": [
-   "На одну стажировку претендуют твой давний напарник и незнакомый сильный кандидат. Что весомее?",
-   "A longtime partner and a strong stranger seek one internship. What carries weight?"
+   "Ты рекомендуешь кандидата на стажировку. У давнего напарника и нового знакомого одинаковая квалификация. На что обопрёшься?",
+   "You’re recommending someone for an internship. A longtime teammate and a new acquaintance have equal qualifications. What will guide you?"
   ],
   "options": [
    [
-    "Годы совместной работы",
-    "Years of shared work"
+    "На опыт совместной работы с напарником",
+    "My history of working with my teammate"
    ],
    [
-    "Одинаковое задание для обоих",
-    "One common task for both"
+    "На результаты одного и того же пробного задания для обоих",
+    "Their results on the same trial task"
    ]
   ]
  },
  {
   "id": 22,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    14,
    -17
   ],
   "q": [
-   "Близкий человек снова жалуется на работу. Чего захочется в первую минуту?",
-   "Someone close complains about work again. What is your first impulse?"
+   "Близкий человек снова жалуется на работу. С чего тебе захочется начать разговор?",
+   "Someone close to you brings up trouble at work again. How would you start the conversation?"
   ],
   "options": [
    [
-    "Разобраться, что ранит сильнее всего",
-    "Understand what hurts most"
+    "Спрошу, что задело сильнее всего",
+    "Ask what hurt the most"
    ],
    [
-    "Наметить конкретный выход",
-    "Find a practical exit"
+    "Предложу вместе найти конкретный выход",
+    "Offer to work out a practical next step"
    ]
   ]
  },
  {
   "id": 23,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    20,
-   -28
+   -27
   ],
   "q": [
-   "Незнакомец растерялся у стойки регистрации. Как поможешь?",
-   "A stranger looks lost at check-in. How would you help?"
+   "Незнакомец растерялся у стойки регистрации. Как тебе привычнее помочь?",
+   "A stranger looks lost at check-in. How would you be most likely to help?"
   ],
   "options": [
    [
-    "Подойду и расскажу о своей похожей ошибке",
-    "Approach and share a similar mistake"
+    "Подойду и предложу вместе разобраться с формой",
+    "Offer to work through the form together"
    ],
    [
-    "Незаметно позову сотрудника",
-    "Quietly alert staff"
+    "Улучу паузу в разговоре и тактично подключу сотрудника",
+    "Find a pause in the conversation and discreetly bring in a staff member"
    ]
   ]
  },
  {
   "id": 24,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    18,
    -16
   ],
   "q": [
-   "Друг просит заменить его в день твоего обещанного себе отдыха. Что перевесит?",
-   "A friend needs cover on a day you promised yourself rest. What wins?"
+   "Друг просит заменить его в день, который ты обещал себе оставить для отдыха. Что перевесит?",
+   "A friend asks for cover on a day you promised to keep free. Which matters more?"
   ],
   "options": [
    [
-    "Возьму смену на себя",
-    "Take the shift"
+    "Готовность уступить выходной, чтобы выручить друга",
+    "Giving up my day off to help a friend"
    ],
    [
-    "Сохраню выходной и помогу найти замену",
-    "Keep the day and help find cover"
+    "Верность решению беречь время на отдых, пока я помогаю искать замену",
+    "Keeping my commitment to rest while helping find cover"
    ]
   ]
  },
  {
   "id": 25,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
-   -22,
-   23
+   23,
+   22
   ],
   "q": [
-   "Важные чувства мне проще выразить в письме после паузы.",
-   "Important feelings come more easily in a letter after a pause."
+   "Мне проще прямо сказать о трудных чувствах, если сначала есть время обдумать ответ.",
+   "I find it easier to speak openly about difficult feelings when I have time to think first."
   ],
   "options": []
  },
  {
   "id": 26,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    26,
    25
@@ -438,6 +547,10 @@
  },
  {
   "id": 27,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -24,
    5
@@ -450,30 +563,42 @@
  },
  {
   "id": 28,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    19,
-   -14
+   17
   ],
   "q": [
-   "В совместном деле полезнее знать сильные стороны людей, чем их настроение.",
-   "In a project knowing strengths helps more than knowing moods."
+   "Когда сроки поджимают, я распределяю задачи по сильным сторонам людей, даже если они хотели попробовать другую роль.",
+   "Under time pressure I assign work by people’s strengths even if they hoped to try another role."
   ],
   "options": []
  },
  {
   "id": 29,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
    29,
-   -27
+   22
   ],
   "q": [
-   "Если друг шутит на больную тему при всех, я сразу обозначаю границу.",
-   "If a friend jokes about a sore point in public I set a boundary at once."
+   "Если друг при всех шутит на больную для меня тему, я тут же скажу, что меня это задело.",
+   "If a friend jokes about a sensitive subject in public, I’ll say right away that it hurt me."
   ],
   "options": []
  },
  {
   "id": 30,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -18,
    31
@@ -486,6 +611,10 @@
  },
  {
   "id": 31,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    12,
    -32
@@ -498,42 +627,58 @@
  },
  {
   "id": 32,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
-   -25,
-   10
+   10,
+   25
   ],
   "q": [
-   "Старый договор можно пересмотреть, когда наши пути расходятся.",
-   "An old agreement can be revised as our paths diverge."
+   "Даже в давнем партнёрстве мне важно самому решать, какие обязательства я могу продлить.",
+   "Even in a longstanding partnership I want to decide for myself which commitments I can renew."
   ],
   "options": []
  },
  {
   "id": 33,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    20,
    14
   ],
   "q": [
-   "Чужое смущение вызывает у меня желание быстро переключить внимание на себя.",
-   "Someone else’s embarrassment makes me want to draw attention away."
+   "Заметив, что человек смутился, я стараюсь ненадолго отвлечь от него внимание.",
+   "When I notice someone is embarrassed, I try to take the spotlight off them for a moment."
   ],
   "options": []
  },
  {
   "id": 34,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    21,
    -15
   ],
   "q": [
-   "Если один участник переживает потерю, я допускаю для него отдельный срок.",
-   "I allow a separate deadline for someone grieving."
+   "Я допускаю исключение из общего срока, если у участника возникли непредвиденные семейные дела.",
+   "I’m open to making a deadline exception for an unexpected family matter."
   ],
   "options": []
  },
  {
   "id": 35,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    -26,
    28
@@ -546,6 +691,10 @@
  },
  {
   "id": 36,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    22,
    24
@@ -558,44 +707,57 @@
  },
  {
   "id": 37,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
-   -20,
-   23
+   23,
+   20
   ],
   "q": [
-   "Даже если человек плачет, я подожду приглашения вмешаться.",
-   "Even if someone cries I wait for an invitation to intervene."
+   "Когда человек плачет, я даю ему время, прежде чем спросить, какая помощь нужна.",
+   "When someone cries, I give them a moment before asking what help they need."
   ],
   "options": []
  },
  {
   "id": 38,
+  "weights": [
+   0.66,
+   0.66,
+   0.66
+  ],
   "axes": [
    15,
    25,
    24
   ],
   "q": [
-   "В каком порядке ты восстанавливаешь отношения после спора?",
-   "Rank what matters in repairing a disagreement."
+   "Расставь по важности то, что поможет восстановить отношения после спора.",
+   "Rank what matters in repairing a relationship after an argument."
   ],
   "options": [
    [
-    "Признать вклад обеих сторон",
-    "Acknowledge both sides"
+    "Справедливо разделить ответственность",
+    "Share responsibility fairly"
    ],
    [
     "Вспомнить, что нас связывает",
     "Recall shared bonds"
    ],
    [
-    "Снова поручить важное",
-    "Entrust something important again"
+    "Снова доверить друг другу важное дело",
+    "Trust each other with something important again"
    ]
   ]
  },
  {
   "id": 39,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    3,
    27
@@ -608,6 +770,10 @@
  },
  {
   "id": 40,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    11,
    -12
@@ -618,38 +784,46 @@
   ],
   "options": [
    [
-    "Открою обсуждение и распределю слово",
-    "Open discussion and invite speakers"
+    "Открою обсуждение и прослежу, чтобы все успели высказаться",
+    "Start the discussion and make time for each person to speak"
    ],
    [
-    "Начну с порученной части до прихода ведущего",
-    "Work on my brief until the chair arrives"
+    "Предложу придерживаться плана ведущего до его прихода",
+    "Suggest following the chair’s plan until they arrive"
    ]
   ]
  },
  {
   "id": 41,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    8,
    -23
   ],
   "q": [
-   "Предложили представить незнакомую тему перед большим залом. Первая реакция?",
-   "You are asked to present an unfamiliar topic to a large audience. First reaction?"
+   "Тебе предлагают выступить перед большим залом с докладом на незнакомую тему. Что ближе к твоей первой реакции?",
+   "You’re invited to give a talk on an unfamiliar subject to a large audience. What’s closer to your first reaction?"
   ],
   "options": [
    [
-    "Азарт от возможности проявить себя",
-    "Excitement at a chance to stand out"
+    "Хочу принять вызов, чтобы выйти на новый уровень",
+    "I want to take the challenge and stretch my abilities"
    ],
    [
-    "Желание взять паузу для оценки сил",
-    "An urge to pause and assess capacity"
+    "Хочу дать первому волнению улечься, чтобы взвесить свои силы",
+    "I want to let the initial rush pass before weighing my abilities"
    ]
   ]
  },
  {
   "id": 42,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    13,
    -19
@@ -660,17 +834,21 @@
   ],
   "options": [
    [
-    "Расскажу о своей находке",
-    "Explain my discovery"
+    "Расскажу, в чём именно состоял мой вклад",
+    "Explain my personal contribution"
    ],
    [
-    "Привлеку нужных проекту партнёров",
-    "Attract useful partners"
+    "Обращусь к тем в зале, чьи связи помогут следующему этапу",
+    "Appeal to people whose contacts could help the next stage"
    ]
   ]
  },
  {
   "id": 43,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    29,
    -27
@@ -692,6 +870,10 @@
  },
  {
   "id": 44,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    32,
    -2
@@ -713,30 +895,42 @@
  },
  {
   "id": 45,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    9,
-   -24
+   2
   ],
   "q": [
-   "При делегировании я оставляю за собой проверку промежуточных версий.",
-   "When delegating I retain intermediate reviews."
+   "Даже когда я доверяю исполнителю, мне важно согласовать точки проверки промежуточных результатов.",
+   "Even when I trust the person doing the work, I want to agree on checkpoints."
   ],
   "options": []
  },
  {
   "id": 46,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -11,
    1
   ],
   "q": [
-   "Мне интереснее проверить расчёты штаба, чем вести заседание.",
-   "I prefer checking the team’s calculations to leading meetings."
+   "На встрече команды мне интереснее разбирать расчёты, чем вести обсуждение.",
+   "In a team meeting I prefer analyzing the figures to chairing the discussion."
   ],
   "options": []
  },
  {
   "id": 47,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    12,
    31
@@ -749,6 +943,10 @@
  },
  {
   "id": 48,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    7,
    -13
@@ -761,21 +959,29 @@
  },
  {
   "id": 49,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    19,
    17
   ],
   "q": [
-   "Распределяя работу, я сначала учитываю скорость каждого исполнителя.",
-   "When assigning work I consider each person’s speed first."
+   "При распределении срочной работы я в первую очередь смотрю, кто быстрее справится с каждой задачей.",
+   "When assigning urgent work, I first consider who can finish each task fastest."
   ],
   "options": []
  },
  {
   "id": 50,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
-   -29,
-   14
+   14,
+   23
   ],
   "q": [
    "Перед возражением я мысленно пробую объяснить позицию начальника.",
@@ -785,6 +991,10 @@
  },
  {
   "id": 51,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    10,
    -12
@@ -797,6 +1007,10 @@
  },
  {
   "id": 52,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -9,
    30
@@ -809,6 +1023,10 @@
  },
  {
   "id": 53,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
    8,
    11
@@ -821,30 +1039,42 @@
  },
  {
   "id": 54,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -19,
    20
   ],
   "q": [
-   "Я скорее изменю график под человека, чем заменю его более быстрым участником.",
-   "I would adjust a schedule around a person before replacing them with someone faster."
+   "Если участнику трудно работать в общем темпе, я скорее изменю график под него, чем перераспределю его задачи.",
+   "If a teammate struggles with the pace, I’d sooner adjust the schedule for them than reassign their tasks."
   ],
   "options": []
  },
  {
   "id": 55,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
    6,
    32
   ],
   "q": [
-   "Я готов подписать открытое письмо, даже если это осложнит продвижение.",
-   "I would sign an open letter even at a cost to advancement."
+   "Обдумав последствия, я готов подписать обращение против решения руководства, даже если это осложнит продвижение.",
+   "After weighing the consequences I would sign a petition against management’s decision even if it cost me a promotion."
   ],
   "options": []
  },
  {
   "id": 56,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    2,
    5
@@ -857,6 +1087,10 @@
  },
  {
   "id": 57,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    -27,
    16
@@ -869,6 +1103,10 @@
  },
  {
   "id": 58,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
    4,
    15
@@ -881,6 +1119,11 @@
  },
  {
   "id": 59,
+  "weights": [
+   0.66,
+   0.66,
+   0.66
+  ],
   "axes": [
    9,
    11,
@@ -907,6 +1150,10 @@
  },
  {
   "id": 60,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    18,
    -7
@@ -928,126 +1175,158 @@
  },
  {
   "id": 61,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    21,
    -16
   ],
   "q": [
-   "Для важной поездки нужен пропуск, а запись закрыта. Как поступишь?",
+   "Для важной поездки нужен пропуск, но запись закрыта. Как поступишь?",
    "An important trip needs a permit. Registration is closed. What now?"
   ],
   "options": [
    [
-    "Попрошу знакомых сделать исключение",
-    "Ask contacts for an exception"
+    "Попрошу рассмотреть мою ситуацию в виде исключения",
+    "Ask for an exception based on my circumstances"
    ],
    [
-    "Перенесу поездку на следующий срок",
-    "Move the trip to the next date"
+    "Перенесу поездку, чтобы соблюсти общий порядок",
+    "Reschedule to follow the same procedure as everyone else"
    ]
   ]
  },
  {
   "id": 62,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    15,
    -25
   ],
   "q": [
-   "Твой клуб нарушил правило, которое все обходят. На чём настаивать?",
-   "Your club broke a widely ignored rule. What do you press for?"
+   "Твой клуб нарушил правило, которое другие клубы тоже регулярно обходят. На чём сосредоточишься на слушании?",
+   "Your club broke a rule that other clubs routinely bypass too. What will you focus on at the hearing?"
   ],
   "options": [
    [
-    "Единая проверка всех клубов",
-    "Equal review of every club"
+    "На единых критериях проверки всех клубов",
+    "Consistent review criteria across clubs"
    ],
    [
-    "Защита своих в сложившейся практике",
-    "Defend teammates under current practice"
+    "На защите интересов своей команды с учётом принятой практики",
+    "Representing my team’s interests in light of common practice"
    ]
   ]
  },
  {
   "id": 63,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    20,
    -6
   ],
   "q": [
-   "На тропе попутчик выдохся, а до вершины рукой подать. Что выберешь?",
-   "A companion is exhausted near the summit. Your call?"
+   "На тропе попутник решил передохнуть с гидом. До вершины недалеко, но погода меняется. Что выберешь?",
+   "A fellow hiker stops to rest with the guide. The summit is near but the weather is changing. What do you choose?"
   ],
   "options": [
    [
-    "Спущусь вместе с ним",
-    "Walk back together"
+    "Останусь рядом, чтобы поддержать попутника",
+    "Stay to keep the hiker company"
    ],
    [
-    "Попробую успеть наверх, пока он отдыхает у гида",
-    "Try the summit while the guide stays with them"
+    "Попробую дойти до вершины, пока есть шанс",
+    "Try for the summit while there’s still a chance"
    ]
   ]
  },
  {
   "id": 64,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    17,
    -14
   ],
   "q": [
-   "Приюту нужен доброволец на вечер. Где ты нужнее?",
-   "A shelter needs a volunteer tonight. Where do you belong?"
+   "Приюту нужен доброволец на вечер. Обе задачи одинаково важны. Какая тебе ближе?",
+   "A shelter needs a volunteer tonight. Both tasks matter equally. Which fits you better?"
   ],
   "options": [
    [
-    "Закончу ведомость поставок",
-    "Finish supply records"
+    "Сверить список поставок, чтобы понять, чего не хватает",
+    "Check the supply list to spot shortages"
    ],
    [
-    "Выслушаю тех, кто только прибыл",
-    "Listen to new arrivals"
+    "Поговорить с новыми жильцами, чтобы понять, что их тревожит",
+    "Talk to new residents to understand their concerns"
    ]
   ]
  },
  {
   "id": 65,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
-   -21,
-   12
+   12,
+   -21
   ],
   "q": [
-   "Спорное исключение я бы оставил на усмотрение комиссии.",
-   "I would leave a disputed exception to the committee."
+   "Если в правилах есть спорный пункт, я предпочитаю дождаться решения комиссии, прежде чем делать исключение.",
+   "When a rule is disputed, I prefer to wait for the committee’s ruling before making an exception."
   ],
   "options": []
  },
  {
   "id": 66,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    31,
    -18
   ],
   "q": [
-   "Я откажусь поручиться за чужой кредит, если под угрозой окажется мой дом.",
-   "I would decline a loan guarantee that puts my home at risk."
+   "Даже для близкого человека мне трудно стать поручителем, если для этого придётся поставить под угрозу свой резерв на непредвиденные расходы.",
+   "Even for someone close, I hesitate to guarantee a loan if it puts my emergency savings at risk."
   ],
   "options": []
  },
  {
   "id": 67,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
-   -15,
-   19
+   19,
+   -15
   ],
   "q": [
-   "Премию стоит разделить так, чтобы удержать самых нужных специалистов.",
-   "Bonuses should retain the most indispensable people."
+   "Если премии на всех не хватает, я бы в первую очередь поощрил тех, без кого сложнее завершить проект.",
+   "If the bonus pool is limited, I’d prioritize people whose departure would make the project hardest to finish."
   ],
   "options": []
  },
  {
   "id": 68,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    22,
    -28
@@ -1060,6 +1339,10 @@
  },
  {
   "id": 69,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -17,
    4
@@ -1072,6 +1355,10 @@
  },
  {
   "id": 70,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
    24,
    30
@@ -1084,30 +1371,42 @@
  },
  {
   "id": 71,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
-   -32,
+   30,
    23
   ],
   "q": [
-   "Когда дистрикту сокращают время эфира, я спокойно сокращу речь.",
-   "If our district loses airtime I calmly shorten the speech."
+   "Если дистрикту в последний момент урежут эфир, я смогу на ходу сократить речь и сохранить спокойный тон.",
+   "If our district loses airtime at the last minute, I can shorten my speech on the spot and keep my voice steady."
   ],
   "options": []
  },
  {
   "id": 72,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
-   -16,
+   21,
    20
   ],
   "q": [
-   "Я могу нарушить обещание молчать, если вижу, что человеку нужна помощь.",
-   "I may break a promise of silence when someone needs help."
+   "Я могу отступить от обещания хранить тайну, если это единственный способ найти для человека необходимую помощь.",
+   "I may make an exception to a promise of secrecy if it’s the only way to get someone the help they need."
   ],
   "options": []
  },
  {
   "id": 73,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    25,
    18
@@ -1120,6 +1419,10 @@
  },
  {
   "id": 74,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -6,
    2
@@ -1132,6 +1435,10 @@
  },
  {
   "id": 75,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    26,
    -8
@@ -1144,6 +1451,10 @@
  },
  {
   "id": 76,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    29,
    15
@@ -1156,56 +1467,73 @@
  },
  {
   "id": 77,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
-   -10,
-   11
+   11,
+   -10
   ],
   "q": [
-   "Я приму неудобное решение большинства и возьмусь за его исполнение от группы.",
-   "I would implement an uncomfortable majority decision for the group."
+   "Если большинство выбрало другой план, я всё равно готов координировать его выполнение.",
+   "Even if the majority chooses a different plan, I’m willing to coordinate the work."
   ],
   "options": []
  },
  {
   "id": 78,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    7,
    21
   ],
   "q": [
-   "Ради будущего соглашения я допускаю небольшую уступку сегодня в споре о правилах.",
-   "I accept a small compromise on rules today for a future agreement."
+   "Ради долгосрочного соглашения я готов сегодня уступить в споре о том, как применять правило.",
+   "For the sake of a long-term agreement I’m willing to compromise today on how a rule is applied."
   ],
   "options": []
  },
  {
   "id": 79,
+  "weights": [
+   0.66,
+   0.66,
+   0.66
+  ],
   "axes": [
    18,
    31,
    16
   ],
   "q": [
-   "Расставь приоритеты при эвакуации домашней мастерской.",
-   "Rank priorities when evacuating a workshop."
+   "Мастерскую нужно срочно освободить перед ремонтом. Расставь задачи по важности.",
+   "A workshop needs clearing before urgent repairs. Rank your priorities."
   ],
   "options": [
    [
-    "Взять чужой груз вместо своего",
-    "Carry another’s load instead of mine"
+    "Отложить вывоз своих вещей ради помощи соседу",
+    "Delay moving my things to help a neighbor"
    ],
    [
-    "Проверить маршрут",
-    "Check the route"
+    "Проверить, безопасен ли путь для переноски груза",
+    "Check that the route is safe for carrying loads"
    ],
    [
-    "Выполнить обещание хозяину",
-    "Honor a promise to the owner"
+    "Сдержать обещание вернуть все взятые инструменты лично",
+    "Keep my promise to return borrowed tools in person"
    ]
   ]
  },
  {
   "id": 80,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    30,
    -1
@@ -1227,6 +1555,10 @@
  },
  {
   "id": 81,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    3,
    -5
@@ -1248,6 +1580,10 @@
  },
  {
   "id": 82,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    28,
    -26
@@ -1269,27 +1605,35 @@
  },
  {
   "id": 83,
+  "weights": [
+   1,
+   1
+  ],
   "axes": [
    32,
    -4
   ],
   "q": [
-   "Капитолий вычеркнул финал твоей песни. Что сделаешь?",
-   "The Capitol cuts your last verse. What do you do?"
+   "Редактор вычеркнул концовку твоего выступления. Что ты сделаешь?",
+   "An editor cuts the ending of your talk. What will you do?"
   ],
   "options": [
    [
-    "Буду добиваться исходной версии",
-    "Insist on the original"
+    "Буду добиваться возвращения исходного финала",
+    "Argue for restoring the original ending"
    ],
    [
-    "Зашифрую смысл в мелодии",
-    "Encode the meaning in the melody"
+    "Найду другой способ передать ту же мысль в начале выступления",
+    "Find a new way to convey the idea in the opening"
    ]
   ]
  },
  {
   "id": 84,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    -23,
    22
@@ -1302,18 +1646,26 @@
  },
  {
   "id": 85,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    1,
    -24
   ],
   "q": [
-   "Получив анонимное предупреждение, я сначала ищу независимое подтверждение.",
-   "After an anonymous warning I seek independent evidence first."
+   "Получив анонимное предупреждение, я сначала сопоставляю его с фактами из других источников.",
+   "After an anonymous warning, I first compare it with facts from other sources."
   ],
   "options": []
  },
  {
   "id": 86,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -3,
    2
@@ -1326,6 +1678,10 @@
  },
  {
   "id": 87,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -7,
    17
@@ -1338,6 +1694,10 @@
  },
  {
   "id": 88,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    6,
    8
@@ -1350,6 +1710,10 @@
  },
  {
   "id": 89,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    -30,
    9
@@ -1362,6 +1726,10 @@
  },
  {
   "id": 90,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    -13,
    10
@@ -1374,6 +1742,10 @@
  },
  {
   "id": 91,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    27,
    -29
@@ -1386,6 +1758,10 @@
  },
  {
   "id": 92,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
    5,
    28
@@ -1398,6 +1774,10 @@
  },
  {
   "id": 93,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
    -12,
    32
@@ -1410,30 +1790,42 @@
  },
  {
   "id": 94,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    11,
-   -26
+   9
   ],
   "q": [
-   "При аварии я займусь координацией, даже если придётся отойти от близких.",
-   "In an emergency I coordinate even if it means leaving loved ones briefly."
+   "При аварии я готов координировать помощь, даже если рядом уже есть тот, кто начал действовать.",
+   "In an emergency I’m willing to coordinate help even if someone else has already taken the initiative."
   ],
   "options": []
  },
  {
   "id": 95,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    -4,
    19
   ],
   "q": [
-   "В кризис мне удобнее использовать готовую схему распределения ролей.",
-   "In crisis I prefer an existing way to assign roles."
+   "В кризис мне проще распределить роли по знакомой схеме, чем придумывать новую структуру команды.",
+   "In a crisis I prefer assigning roles using a familiar method to inventing a new team structure."
   ],
   "options": []
  },
  {
   "id": 96,
+  "weights": [
+   1,
+   0
+  ],
   "axes": [
    -9,
    3
@@ -1446,6 +1838,10 @@
  },
  {
   "id": 97,
+  "weights": [
+   1,
+   0.75
+  ],
   "axes": [
    14,
    -28
@@ -1458,18 +1854,27 @@
  },
  {
   "id": 98,
+  "weights": [
+   1,
+   0.55
+  ],
   "axes": [
-   -8,
-   25
+   25,
+   -8
   ],
   "q": [
-   "Я останусь в старой команде, если мой уход ради роста разрушит её.",
-   "I would stay if leaving for advancement would break up my team."
+   "Мне трудно принять предложение о повышении, если из-за моего ухода придётся надолго отложить общий проект.",
+   "I hesitate to accept a promotion if leaving would put our joint project on hold for a long time."
   ],
   "options": []
  },
  {
   "id": 99,
+  "weights": [
+   0.66,
+   0.66,
+   0.66
+  ],
   "axes": [
    10,
    20,

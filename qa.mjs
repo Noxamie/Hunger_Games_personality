@@ -115,6 +115,8 @@ for (const n of [60, 100, 24]) {
     await click(".scene button");
   }
   await p.waitForSelector(".portrait");
+  assert.equal(await loc(".rank").count(), 38);
+  assert((await loc(".portrait").innerText()).includes("1.1"));
   await check();
   if (n === 24) await shot("result", 1450);
   if (n === 60) await shot("mobile-result");

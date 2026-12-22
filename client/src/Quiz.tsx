@@ -2,7 +2,13 @@ import { useState } from "react";
 import { list, type Answers } from "./model";
 import { useLang, labels, acts } from "./shared";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-export type Run = { n: number; pos: number; a: Answers; seed: number };
+export type Run = {
+  n: number;
+  pos: number;
+  a: Answers;
+  version?: "1.0" | "1.1";
+  seed: number;
+};
 export function Quiz({
   run,
   update,
@@ -12,7 +18,7 @@ export function Quiz({
 }) {
   const { n, pos, a, seed } = run,
     { l, t, go } = useLang(),
-    qs = list(n),
+    qs = list(n, run.version ?? "1.0"),
     q = qs[pos],
     act = Math.floor(q.id / 20),
     multi = q.options.length === 3,
@@ -48,7 +54,9 @@ export function Quiz({
   return (
     <section className="quiz narrow">
       <div className="line">
-        <small>ACT {acts[act]}</small>
+        <small>
+          ACT {acts[act]} · v{run.version ?? "1.0"}
+        </small>
         <small>
           {pos + 1} / {n}
         </small>

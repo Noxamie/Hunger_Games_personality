@@ -40,9 +40,16 @@ export function Pic({
     <img
       loading={lazy ? "lazy" : "eager"}
       src={base + c.id + ".webp"}
-      alt={c.name[l]}
+      alt={
+        c.name[l] +
+        (l ? " · artistic interpretation" : " · художественная интерпретация")
+      }
+      title={
+        l ? "Illustration, not a film still" : "Художественная интерпретация"
+      }
       onError={(e) => {
-        e.currentTarget.src = base + "mark.svg";
+        if (!e.currentTarget.src.endsWith("/mark.svg"))
+          e.currentTarget.src = base + "mark.svg";
       }}
     />
   );

@@ -22,12 +22,17 @@ export default function Library({ page }: { page: string }) {
                 <p>{c.intro[l]}</p>
                 {canon && <p>{c.canon[l]}</p>}
                 <small>
-                  {c.confidence
-                    ? t("В рейтинге", "Ranked")
-                    : t(
-                        "Фрагменты · вне рейтинга",
-                        "Limited evidence · unranked",
-                      )}
+                  {t(
+                    "Иллюстрация · авторская интерпретация",
+                    "Artwork · artistic interpretation",
+                  )}
+                  <br />
+                  {c.v.includes(null)
+                    ? t(
+                        "Ограниченный профиль · гипотезы",
+                        "Limited profile · tentative readings",
+                      )
+                    : t("В рейтинге", "Ranked")}
                 </small>
               </article>
             </div>
@@ -35,8 +40,20 @@ export default function Library({ page }: { page: string }) {
               <div className="grid">
                 {traits.map((x, i) => (
                   <div key={i}>
-                    {x[l]} · {c.v[i]}
-                    <progress max={100} value={c.v[i] || 0} />
+                    {x[l]} · {c.v[i] ?? "—"}
+                    {c.v[i] !== null && (
+                      <>
+                        <progress max={100} value={c.v[i] || 0} />
+                        {c.v.includes(null) && (
+                          <small>
+                            {t("Опора на текст", "Evidence")} ·{" "}
+                            {c.rel[i] >= 0.55
+                              ? t("средняя", "moderate")
+                              : t("слабая", "weak")}
+                          </small>
+                        )}
+                      </>
+                    )}
                   </div>
                 ))}
               </div>
@@ -49,8 +66,8 @@ export default function Library({ page }: { page: string }) {
             <p>
               {rated.length}{" "}
               {t(
-                "в рейтинге. Остальные представлены в архиве из-за недостатка сведений. Книга обозначает основную эпоху профиля.",
-                "ranked. Others have too little evidence. The book indicates the main period of each portrait.",
+                "в рейтинге. Восемь профилей основаны на ограниченных сведениях. Все портреты — художественные интерпретации. Книга обозначает основную эпоху профиля.",
+                "ranked. Eight profiles have limited evidence. All portraits are artistic interpretations. The book indicates the main period of each portrait.",
               )}
             </p>
             <Filter book={book} set={set} />
@@ -148,14 +165,14 @@ export default function Library({ page }: { page: string }) {
           <h2>{t("Методология", "Method")}</h2>
           <p>
             {t(
-              "Мы сопоставляем твои решения с литературными интерпретациями по 32 шкалам. Каждый выбор сдвигает две или три шкалы. Пропуски не считаются нейтральным ответом. Чем меньше наблюдений, тем осторожнее вывод.",
-              "We compare your decisions to literary readings on 32 dimensions. Each choice affects two or three axes. Skips are excluded. Fewer observations warrant more caution.",
+              "Мы сопоставляем твои решения с литературными интерпретациями по 32 шкалам. Ответ даёт сведения об одной, двух или трёх чертах. Пропуски не считаются нейтральным ответом. Чем меньше наблюдений, тем осторожнее вывод.",
+              "We compare your decisions to literary readings on 32 dimensions. Each choice informs one to three axes. Skips are excluded. Fewer observations warrant more caution.",
             )}
           </p>
           <p>
             {t(
-              "60% дистанции даёт взвешенное среднеквадратичное расхождение, 40% — различие направлений относительно середины шкал. Вес зависит от покрытия и силы литературных оснований. Сходство равно 100 минус дистанция в пунктах. Устойчивость показывает, как часто лидер сохраняется при поочерёдном исключении одного ответа.",
-              "Distance combines weighted root mean square error (60%) and directional difference around the midpoint (40%). Weights reflect coverage and literary evidence. Similarity is 100 minus distance in points. Stability measures how often the leader survives removing each answer in turn.",
+              "60% дистанции даёт взвешенное среднеквадратичное расхождение, 40% — различие направлений относительно середины шкал. Вес зависит от покрытия и силы литературных оснований. Для восьми неполных профилей сравниваем минимум пять шкал и 60% известных черт по трём и более ответам. Чем меньше оснований, тем ближе оценка к твоему среднему сходству с полными профилями. Устойчивость показывает, как часто лидер сохраняется при поочерёдном исключении одного ответа.",
+              "Distance combines weighted root mean square error (60%) and directional difference around the midpoint (40%). Weights reflect coverage and literary evidence. Limited profiles require five axes, at least 60% of known traits and three or more answers. Less evidence pulls the score toward your average similarity to full profiles. Stability measures how often the leader survives removing each answer in turn.",
             )}
           </p>
           <p>

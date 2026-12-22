@@ -1,3 +1,5 @@
+import legacyQuestions from "./v1/questions.json";
+import legacyCast from "./v1/cast.json";
 import questions from "../../QUESTION_BANK.json";
 import cast from "./cast.json";
 import traits from "./traits.json";
@@ -7,82 +9,146 @@ export const rated = cast.filter((c) => c.confidence),
   groups = [0, 7, 13, 21, 28, 32];
 export type Vector = (number | null)[];
 export type Answers = Record<number, number[]>;
-export const list = (n: number) =>
-  questions.filter(
+export type Version = "1.0" | "1.1";
+const prior = legacyQuestions.map((q) => ({
+  ...q,
+  weights: q.axes.map(() => 1),
+}));
+const original = legacyCast
+  .filter((c) => c.confidence)
+  .map((c) => ({ ...c, rel: cast[c.id].rel }));
+export const list = (n: number, version: Version = "1.1") =>
+  (version === "1.0" ? prior : questions).filter(
     (q) => q.id % 20 < (n === 24 ? (q.id >= 80 ? 4 : 5) : n / 5),
   );
-export function compute(n: number, a: Answers, omit = -1) {
-  let count = 0;
+export function compute(
+  n: number,
+  a: Answers,
+  omit = -1,
+  version: Version = "1.1",
+) {
   const bins = traits.map(() => [] as number[]),
-    max = traits.map(() => 0);
-  for (const q of list(n)) {
+    max = traits.map(() => 0),
+    mass = traits.map(() => 0),
+    sums = traits.map(() => 0);
+  const sources = traits.map(() => [] as number[]);
+  let count = 0;
+  for (const q of list(n, version)) {
     const answer = a[q.id];
     if (answer && q.id !== omit) count++;
     q.axes.forEach((axis, j) => {
-      const i = Math.abs(axis) - 1;
-      max[i]++;
-      if (answer && q.id !== omit)
-        bins[i].push(
-          50 +
-            Math.sign(axis) *
-              (answer.length === 3 ? 1 - answer.indexOf(j) : answer[0] / 2) *
-              50,
-        );
+      const weight = q.weights[j],
+        i = Math.abs(axis) - 1;
+      if (!weight) return;
+      max[i] += weight;
+      if (!answer || q.id === omit) return;
+      const sign = Math.sign(axis);
+      let signal =
+        sign * (answer.length === 3 ? 1 - answer.indexOf(j) : answer[0] / 2);
+      // A lower priority is weaker evidence than choosing an option directly.
+      if (version === "1.1" && q.options.length && signal < 0) signal *= 0.65;
+      const x = 50 + signal * 50;
+      bins[i].push(x);
+      mass[i] += weight;
+      sums[i] += weight * x;
+      sources[i].push(q.id);
     });
   }
-  const v = bins.map((b) => (b.length ? mean(b) : null));
-  const w = bins.map((b, i) =>
+  const v = bins.map((b, i) =>
     b.length
-      ? Math.sqrt(b.length / max[i]) * Math.min(1, Math.sqrt(b.length / 3))
-      : 0,
+      ? version === "1.0"
+        ? mean(b)
+        : 50 + (sums[i] - 50 * mass[i]) / Math.max(mass[i], 1.25)
+      : null,
   );
-  return { bins, v, w, count, n };
+  const w = mass.map((m, i) =>
+    m ? Math.sqrt(m / max[i]) * Math.min(1, Math.sqrt(m / 3)) : 0,
+  );
+  return { bins, v, w, count, n, version, sources };
 }
 export const mean = (b: number[]) => b.reduce((x, y) => x + y, 0) / b.length;
 export type Profile = ReturnType<typeof compute>;
-export function rank({ v, w }: Pick<Profile, "v" | "w">, power = 3) {
-  return rated
-    .map((c) => {
-      let total = 0,
-        sum = 0,
-        dot = 0,
-        left = 0,
-        right = 0;
-      c.v.forEach((x, i) => {
-        if (x === null || v[i] === null) return;
-        const d = Math.abs(x - 50),
-          weight =
-            (w[i] *
-              (1 + d / 100) *
-              Math.round(c.confidence * (0.65 + d / 120) * 100)) /
-            100;
-        dot += weight * (x - 50) * (v[i]! - 50);
-        left += weight * (x - 50) ** 2;
-        right += weight * (v[i]! - 50) ** 2;
-        total += weight;
-        sum += weight * Math.abs(x - v[i]!) ** Math.min(power, 2);
-      });
-      const dist = (sum / total) ** (1 / Math.min(power, 2));
-      const angle =
-        50 *
-        (1 -
-          (left && right
-            ? Math.max(-1, Math.min(1, dot / Math.sqrt(left * right)))
-            : 0));
-      return {
-        ...c,
-        score: total
-          ? 100 - (power === 3 ? 0.6 * dist + 0.4 * angle : dist)
-          : 0,
-      };
-    })
-    .sort((a, b) => b.score - a.score);
+type Input = Pick<Profile, "v" | "w"> &
+  Partial<Pick<Profile, "version" | "sources">>;
+export function rank({ v, w, version, sources }: Input, power = 3) {
+  const old = version === "1.0";
+  const observed = v.filter((x) => x !== null).length;
+  const rows = (old ? original : rated).map((c) => {
+    let total = 0,
+      sum = 0,
+      dot = 0,
+      left = 0,
+      right = 0,
+      known = 0,
+      overlap = 0,
+      quality = 0;
+    const sparse = c.v.includes(null),
+      support = new Set<number>();
+    c.v.forEach((x, i) => {
+      if (x === null) return;
+      known++;
+      if (v[i] === null || !w[i]) return;
+      overlap++;
+      if (sources && sparse && support.size < 3)
+        for (const id of sources[i]) support.add(id);
+      const d = Math.abs(x - 50),
+        rel = old
+          ? Math.round(c.confidence * (0.65 + d / 120) * 100) / 100
+          : c.rel[i];
+      const weight = old
+        ? (w[i] *
+            (1 + d / 100) *
+            Math.round(c.confidence * (0.65 + d / 120) * 100)) /
+          100
+        : w[i] * (1 + d / 100) * rel;
+      quality += rel;
+      dot += weight * (x - 50) * (v[i]! - 50);
+      left += weight * (x - 50) ** 2;
+      right += weight * (v[i]! - 50) ** 2;
+      total += weight;
+      sum += weight * Math.abs(x - v[i]!) ** Math.min(power, 2);
+    });
+    const dist = total ? (sum / total) ** (1 / Math.min(power, 2)) : 100;
+    const angle =
+      50 *
+      (1 -
+        (left && right
+          ? Math.max(-1, Math.min(1, dot / Math.sqrt(left * right)))
+          : 0));
+    const score = total
+      ? 100 - (power === 3 ? 0.6 * dist + 0.4 * angle : dist)
+      : 0;
+    const limited = known < 32;
+    const eligible =
+      !limited ||
+      (overlap >= 5 &&
+        overlap / known >= 0.6 &&
+        (!sources || support.size >= 3));
+    const reliability =
+      limited && overlap
+        ? overlap /
+          (overlap + 10 * (1 - overlap / observed) * (1.25 - quality / overlap))
+        : 1;
+    return { ...c, score, limited, eligible, known, overlap, reliability };
+  });
+  // A narrow match is pulled toward the user's average full-profile score.
+  const reference = mean(rows.filter((x) => !x.limited).map((x) => x.score));
+  for (const row of rows)
+    if (row.limited)
+      row.score = row.eligible
+        ? reference + row.reliability * (row.score - reference)
+        : 0;
+  return rows.sort(
+    (a, b) => Number(b.eligible) - Number(a.eligible) || b.score - a.score,
+  );
 }
-export function steady(n: number, a: Answers) {
-  const id = rank(compute(n, a))[0].id,
+export function steady(n: number, a: Answers, version: Version = "1.1") {
+  const id = rank(compute(n, a, -1, version))[0].id,
     keys = Object.keys(a);
   return keys.length > 1
-    ? (100 * keys.filter((k) => rank(compute(n, a, +k))[0].id === id).length) /
+    ? (100 *
+        keys.filter((k) => rank(compute(n, a, +k, version))[0].id === id)
+          .length) /
         keys.length
     : 0;
 }

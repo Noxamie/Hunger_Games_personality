@@ -2,6 +2,10 @@
 
 OpenAI ImageGen for PANEM, selected and cropped for this project. Generated illustrations, no film stills or actor photos. Use subject to [OpenAI terms](https://openai.com/policies/terms-of-use/) and underlying third-party rights. No exclusive rights claimed. eclipse.webp — city under an eclipse. mark.svg — original vector emblem by project. Fontsource fonts under OFL.
 
+## PANEM 1.1
+
+All 38 entries below retain the original artwork. No screen photos. [Lionsgate Terms §§5.1, 12.2](https://www.lionsgate.com/legal/terms-of-use) grant personal display, not redistribution as portraits or downloadable cards. [Scholastic](https://www.scholastic.com/terms.htm) does not supply a public reuse license here. [Film site](https://www.hungergames.movie/) lists shareable art including Wyatt and Ampert. Sharing an official link does not establish a right to rehost or crop its image. Each original square WebP is also used for the thumbnail, vertical 4:5 crop and export. No separately licensed wide stills. All are artistic interpretations, not casting references.
+
 - 0.webp · B1 · alt: Китнисс Эвердин / Katniss Everdeen
 - 1.webp · B1 · alt: Пит Мелларк / Peeta Mellark
 - 2.webp · B3 · alt: Гейл Хоторн / Gale Hawthorne

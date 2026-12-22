@@ -28,6 +28,14 @@ export function Export({
       name + " · " + score,
       arch,
       c.intro[l],
+      ...(c.limited
+        ? [
+            t("Ограниченные сведения", "Limited evidence") +
+              " · " +
+              c.overlap +
+              "/32",
+          ]
+        : []),
       ...top
         .slice(1, 4)
         .map((x) => x.name[l] + " · " + x.score.toFixed(1) + "%"),
@@ -46,8 +54,27 @@ export function Export({
       });
       g.fillStyle = "#100f0d";
       g.fillRect(0, 0, 1080, h);
-      g.drawImage(im, 0, 0, 1080, 1080);
-      const grad = g.createLinearGradient(0, h - 1030, 0, h - 490);
+      const height = h === 1920 ? 1350 : 1080;
+      const crop = (im.naturalWidth * 1080) / height;
+      g.drawImage(
+        im,
+        (im.naturalWidth - crop) / 2,
+        0,
+        crop,
+        im.naturalHeight,
+        0,
+        0,
+        1080,
+        height,
+      );
+      g.fillStyle = "#09090985";
+      g.fillRect(33, 33, 1014, 118);
+      const grad = g.createLinearGradient(
+        0,
+        h - 1030,
+        0,
+        Math.min(height, h - 490),
+      );
       grad.addColorStop(0, "transparent");
       grad.addColorStop(1, "#100f0d");
       g.fillStyle = grad;
@@ -62,6 +89,12 @@ export function Export({
         g.fillText(s, 540, y, 945);
       };
       line("P A N E M   /   THE MIRROR WITHIN", 100, 34);
+      line(
+        t("Художественная интерпретация", "Artistic interpretation") +
+          (c.limited ? t(" · мало сведений", " · limited evidence") : ""),
+        135,
+        25,
+      );
       line(name, h - 480, 72);
       line(score, h - 345, 120);
       line(arch, h - 270, 54);

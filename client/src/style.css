@@ -943,3 +943,21 @@ details,
     transform: scaleX(1);
   }
 }
+/* The common source stays square in rankings. Give the primary portrait more height. */
+.split img[src$=".webp"] {
+  aspect-ratio: 4/5;
+  object-position: 55% center;
+}
+.report .portrait small {
+  display: block;
+  margin: 10px 0;
+}
+.rank img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+@media print {
+  .portrait img {
+    max-height: 270px;
+  }
+}

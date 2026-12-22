@@ -114,12 +114,12 @@ export default function Report({
   reset: () => void;
 }) {
   const { t, l, canon, go } = useLang(),
-    { a, n } = run,
-    p = useMemo(() => compute(n, a), [run]),
+    { a, n, version = "1.0" } = run,
+    p = useMemo(() => compute(n, a, -1, version), [run]),
     v = p.v,
     top = useMemo(() => rank(p), [p]),
     [c, other] = top,
-    st = useMemo(() => steady(n, a), [run]),
+    st = useMemo(() => steady(n, a, version), [run]),
     ar = arche(v),
     arch = ar[0]?.name[l] || "—",
     near = matches(v, c.v),
@@ -130,9 +130,12 @@ export default function Report({
     second = top.find((x) => x.id === id)!,
     [full, show] = useState(false);
   const rules = insights(v, l),
-    qs = list(n),
-    why = near.slice(0, 5),
-    far = near.slice(-3).reverse(),
+    qs = list(n, version),
+    why = near.filter((x) => x.d <= 15).slice(0, 5),
+    far = near
+      .filter((x) => x.d >= 20)
+      .slice(-3)
+      .reverse(),
     me = t("Ты", "You"),
     sides = [
       t("Портрет", "Portrait"),
@@ -140,11 +143,13 @@ export default function Report({
       t("Отношения", "Relationships"),
       t("На арене", "Arena Behavior"),
     ];
+  const cited = new Set<number>();
   function evidence(i: number) {
     const q = qs
-      .filter((x) => a[x.id] && x.axes.map(Math.abs).includes(i + 1))
+      .filter((x) => !cited.has(x.id) && p.sources[i].includes(x.id))
       .sort((x, y) => Math.abs(a[y.id][0]) - Math.abs(a[x.id][0]))[0];
     if (!q) return;
+    cited.add(q.id);
     const b = a[q.id];
     return (
       <p className="muted">
@@ -166,12 +171,27 @@ export default function Report({
           {traits[i][l]}　{number(v[i])} / {c.v[i]}
         </b>
         <p>{readAxis(v, i, l)}</p>
+        {c.limited && (
+          <small>
+            {c.rel[i] < 0.55
+              ? t(
+                  "Предположение · мало свидетельств",
+                  "Tentative · sparse evidence",
+                )
+              : t("Литературная гипотеза", "Literary hypothesis")}
+          </small>
+        )}
+        {p.bins[i].length === 1 && (
+          <small>
+            {t("Один ответ · предварительно", "One answer · tentative")}
+          </small>
+        )}
         {evidence(i)}
       </article>
     ));
   const axes = (ids: number[]) =>
     ids
-      .filter((i) => v[i] !== null)
+      .filter((i) => v[i] !== null && ![...why, ...far].some((x) => x.i === i))
       .map((i) => (
         <p key={i}>
           <b>
@@ -181,20 +201,33 @@ export default function Report({
         </p>
       ));
   const edge = near
-    .map(({ i }) => i)
+    .filter(
+      ({ i, d }) => other.v[i] !== null && Math.abs(v[i]! - other.v[i]!) > d,
+    )
     .sort(
       (a, b) =>
-        Math.abs(v[a]! - other.v[a]!) -
-        Math.abs(v[a]! - c.v[a]!) -
-        (Math.abs(v[b]! - other.v[b]!) - Math.abs(v[b]! - c.v[b]!)),
-    )
-    .reverse()[0];
+        Math.abs(v[b.i]! - other.v[b.i]!) -
+        b.d -
+        (Math.abs(v[a.i]! - other.v[a.i]!) - a.d),
+    )[0]?.i;
   function arena(i: number, r: string, e: string, b: string, f: string) {
-    return v[i] !== null ? <p>{v[i]! >= 55 ? t(r, e) : t(b, f)}</p> : null;
+    return v[i] !== null && (v[i]! < 38 || v[i]! > 62) ? (
+      <p>{v[i]! >= 55 ? t(r, e) : t(b, f)}</p>
+    ) : null;
   }
-  const strongest = near
-    .map((x) => x.i)
-    .sort((i, j) => Math.abs(v[j]! - 50) - Math.abs(v[i]! - 50))[0];
+  const standout = why
+    .slice()
+    .sort((x, y) => Math.abs(v[y.i]! - 50) - Math.abs(v[x.i]! - 50))[0];
+  const compare = (i: number) =>
+    traits[i][l] +
+    " · " +
+    me +
+    " " +
+    number(v[i]) +
+    " / " +
+    c.name[l] +
+    " " +
+    c.v[i];
   const colors = [
     "#ffc07c",
     "#ffe2a8",
@@ -258,7 +291,41 @@ export default function Report({
           <h2>{c.name[l]}</h2>
           <Count value={c.score} />
           <h3>{arch}</h3>
-          <p>{readAxis(v, strongest, l)}</p>
+          <p>
+            {standout
+              ? t("Близкая черта", "Shared tendency") +
+                " · " +
+                compare(standout.i)
+              : t(
+                  "Ближайший профиль по совокупности ответов",
+                  "Closest overall pattern",
+                )}
+          </p>
+          {far.length > 0 && (
+            <p>
+              {t("Различие", "Difference")} · {compare(far[0].i)}
+            </p>
+          )}
+          {c.limited && (
+            <p>
+              {t(
+                "О герое известно немного. Это предположительная интерпретация по доступным шкалам.",
+                "Evidence is limited. This is a tentative reading of the comparable traits.",
+              )}{" "}
+              {c.overlap}/32
+            </p>
+          )}
+          <small>
+            {t("Иллюстрация · модель", "Illustration · model")} {version}
+          </small>
+          {version === "1.0" && (
+            <p>
+              {t(
+                "Сохранён исходный расчёт по 30 героям. Новое прохождение использует 1.1.",
+                "Original 30-character scoring preserved. New sessions use 1.1.",
+              )}
+            </p>
+          )}
           {mix && (
             <p>
               {t("Смешанный портрет", "Blended portrait")} · {other.name[l]}{" "}
@@ -308,6 +375,14 @@ export default function Report({
             "Similarity reflects responses, not probability or moral judgment. Stability is the share of single-answer omissions that preserve the leader.",
           )}
         </p>
+        {n === 24 && (
+          <p className="muted">
+            {t(
+              "В Express часть черт представлена одним выбором. При близких процентах сравни несколько верхних профилей.",
+              "Some Express traits rest on one choice. When scores are close, compare several leading profiles.",
+            )}
+          </p>
+        )}
         <div className={full ? "" : "summaryOnly"}>
           <div className="line tabs noPrint">
             {sides.map((s, i) => (
@@ -332,9 +407,27 @@ export default function Report({
                         "Closest dimensions. Your score first, literary estimate second.",
                       )}
                     </p>
-                    {rows(why)}
+                    {[14, 16, 17, 20, 21, 25, 28].includes(c.id) && (
+                      <p>
+                        {t(
+                          "Сходство в способе принимать решения не говорит о жестокости, отношении к власти или выборе допустимых средств. У каждой из этих тем свои основания.",
+                          "A similar decision style says nothing by itself about cruelty, attitudes to power or what means you would accept.",
+                        )}
+                      </p>
+                    )}
+                    {why.length
+                      ? rows(why)
+                      : t(
+                          "Нет расхождений в пределах 15 пунктов.",
+                          "No axes within 15 points.",
+                        )}
                     <h3>{t("Где вы расходитесь", "Where you differ")}</h3>
-                    {rows(far)}
+                    {far.length
+                      ? rows(far)
+                      : t(
+                          "На сравнимых шкалах нет разрыва в 20 пунктов.",
+                          "No comparable trait differs by 20 points or more.",
+                        )}
                   </>,
                   <>
                     {rules.length ? (
@@ -360,6 +453,12 @@ export default function Report({
                     {evidence(25)}
                   </>,
                   <>
+                    <p className="muted">
+                      {t(
+                        "Это возможный сценарий. Если ответы не указывают на явное предпочтение, выбор остаётся открытым.",
+                        "This is one possible scenario. Where answers show no clear preference, the choice stays open.",
+                      )}
+                    </p>
                     {arena(
                       10,
                       "У костра ты распределяешь дежурства. Попробуй оставить союзникам право обменяться сменами.",
@@ -421,9 +520,19 @@ export default function Report({
             {t("Почему не", "Why not")} {other.name[l]}?
           </h3>
           <p>
-            {t("Один из заметных факторов", "One contributing factor")} —{" "}
-            {traits[edge][l]}. {me} {number(v[edge])} · {c.name[l]} {c.v[edge]}{" "}
-            · {other.name[l]} {other.v[edge]}. {other.intro[l]}
+            {edge !== undefined ? (
+              <>
+                {t("Ближе к первому профилю", "Closer to the first profile")} —{" "}
+                {traits[edge][l]}. {me} {number(v[edge])} · {c.name[l]}{" "}
+                {c.v[edge]} · {other.name[l]} {other.v[edge]}.
+              </>
+            ) : (
+              t(
+                "Отдельная общая черта не объясняет разницу. Важны вес и охват доступных шкал.",
+                "No single shared trait explains the gap. Weighting and coverage matter.",
+              )
+            )}{" "}
+            {other.intro[l]}
           </p>
           <h2>{t("Сравнение", "Comparison")}</h2>
           <div className="noPrint">
@@ -440,13 +549,19 @@ export default function Report({
             </select>
           </div>
           <Radar
-            vectors={[v, c.v, second.v]}
+            vectors={[v, c.v, second.v].map((vec) =>
+              vec.map((x, i) =>
+                v[i] === null || c.v[i] === null || second.v[i] === null
+                  ? null
+                  : x,
+              ),
+            )}
             names={[me, c.name[l], second.name[l]]}
           />
           <p>
             {t(
-              "Средние по группам шкал в порядке легенды. Чем дальше от центра, тем выше значение. Прочерк означает пропуск.",
-              "Group averages in legend order. Farther from center means a higher score. Dashes indicate missing data.",
+              "Средние по общим шкалам в порядке легенды. При пропуске группы контур скрыт. Чем дальше от центра, тем выше значение. Прочерк означает пропуск.",
+              "Shared-axis averages in legend order. Missing groups hide the outline. Farther from center means a higher score. Dashes indicate missing data.",
             )}
           </p>
           <details>
@@ -456,7 +571,7 @@ export default function Report({
                 <div className="line">
                   {x[l]}
                   <b>
-                    {number(v[i])} / {c.v[i]} / {second.v[i]}
+                    {number(v[i])} / {number(c.v[i])} / {number(second.v[i])}
                   </b>
                 </div>
                 {[v, c.v, second.v].map((vec, j) => (
@@ -501,15 +616,34 @@ export default function Report({
               <Pic c={x} lazy={false} />
               <div>
                 <b>
-                  {j + 1}. {x.name[l]} · {x.score.toFixed(1)}%
+                  {x.eligible ? j + 1 + ". " : ""}
+                  {x.name[l]} ·{" "}
+                  {x.eligible
+                    ? x.score.toFixed(1) + "%"
+                    : t("Не хватает ответов", "Insufficient coverage")}
                 </b>
-                <progress max="100" value={x.score} />
+                {x.limited && (
+                  <div className="muted">
+                    {t("Ограниченные сведения", "Limited evidence")} ·{" "}
+                    {x.overlap}/{x.known} {t("известных шкал", "known axes")}
+                  </div>
+                )}
+                {x.eligible && <progress max="100" value={x.score} />}
                 {j < 5 && (
                   <p>
-                    {x.intro[l]} {t("Ближе всего", "Closest on")} —{" "}
+                    {j > 1 && x.intro[l]}{" "}
+                    {t("Минимальные расхождения", "Smallest gaps")} —{" "}
                     {matches(v, x.v)
                       .slice(0, 3)
-                      .map((y) => traits[y.i][l])
+                      .map(
+                        (y) =>
+                          traits[y.i][l] +
+                          " (" +
+                          number(v[y.i]) +
+                          " / " +
+                          x.v[y.i] +
+                          ")",
+                      )
                       .join(", ")}
                     .
                   </p>
